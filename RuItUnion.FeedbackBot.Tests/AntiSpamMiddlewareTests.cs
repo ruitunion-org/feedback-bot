@@ -61,7 +61,7 @@ public class AntiSpamMiddlewareTests(TestDatabase db)
         Message = new()
         {
             Id = 1,
-            Text = StubSpamFilter.Marker,
+            Text = StubSpamFilter.MARKER,
             Chat = new() { Id = CHAT_ID },
             From = new() { Id = USER_ID, IsBot = false, FirstName = "Spammer" },
         },
@@ -160,10 +160,10 @@ public class AntiSpamMiddlewareTests(TestDatabase db)
 
     private sealed class StubSpamFilter : ISpamFilter
     {
-        public const string Marker = "SPAM";
+        public const string MARKER = "SPAM";
 
         public string Reason => nameof(StubSpamFilter);
 
-        public bool IsSpam(string? text) => string.Equals(text, Marker, StringComparison.Ordinal);
+        public bool IsSpam(string? text) => string.Equals(text, MARKER, StringComparison.Ordinal);
     }
 }
