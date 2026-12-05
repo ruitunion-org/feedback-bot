@@ -11,6 +11,7 @@ using RuItUnion.FeedbackBot.SpamFilters;
 using Telegram.Bot;
 using Telegram.Bot.Requests;
 using Telegram.Bot.Types;
+using Telegram.Bot.Types.Enums;
 using TgBotFrame.Middleware;
 
 namespace RuItUnion.FeedbackBot.Tests;
@@ -62,7 +63,7 @@ public class AntiSpamMiddlewareTests(TestDatabase db)
         {
             Id = 1,
             Text = StubSpamFilter.MARKER,
-            Chat = new() { Id = CHAT_ID },
+            Chat = new() { Id = CHAT_ID, Type = ChatType.Private },
             From = new() { Id = USER_ID, IsBot = false, FirstName = "Spammer" },
         },
     };
