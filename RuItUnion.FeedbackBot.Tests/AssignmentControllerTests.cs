@@ -348,7 +348,7 @@ public class AssignmentControllerTests(TestDatabase db)
         Assert.True(reloaded.IsQueued);
         Assert.Null(reloaded.AssigneeId);
         Assert.Equal(ADMIN_ID, reloaded.LastLeavedUserId);
-        Assert.Equal(DateTime.MinValue, reloaded.LockedFrom);
+        Assert.Equal(DateTime.UnixEpoch, reloaded.LockedFrom);
 
         DbQueue q = await ctx.Queue.IgnoreQueryFilters()
             .SingleAsync(x => x.UserId == ADMIN_ID, TestContext.Current.CancellationToken);

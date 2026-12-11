@@ -17,7 +17,7 @@ public class DbQueue : IEntityTypeConfiguration<DbQueue>, IEquatable<DbQueue>
         entity.HasQueryFilter(x => x.InQueue);
         entity.HasIndex(x => x.InQueue).IsUnique(false).IsDescending(true).HasMethod("HASH");
 
-        entity.Property(x => x.LastAssignmentTime).HasDefaultValue(DateTime.MinValue);
+        entity.Property(x => x.LastAssignmentTime).HasDefaultValue(DateTime.UnixEpoch);
         entity.HasIndex(x => x.LastAssignmentTime).IsUnique(false).IsDescending(false);
         entity.Property(x => x.AssignmentPenalty).HasDefaultValue(TimeSpan.Zero);
 

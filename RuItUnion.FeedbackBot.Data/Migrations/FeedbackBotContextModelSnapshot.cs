@@ -18,7 +18,7 @@ partial class FeedbackBotContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261120185149_Queue";
+    public override string LastMigrationId => "20261211010438_QueueUnixMin";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -79,7 +79,7 @@ partial class FeedbackBotContextModelSnapshot : ModelSnapshot
                 b.Property<DateTime>("LastAssignmentTime")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("timestamp with time zone")
-                    .HasDefaultValue(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified));
+                    .HasDefaultValue(new DateTime(1970, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc));
 
                 b.Property<uint>("Version")
                     .IsConcurrencyToken()
@@ -194,7 +194,7 @@ partial class FeedbackBotContextModelSnapshot : ModelSnapshot
                 b.Property<DateTime>("LockedFrom")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("timestamp with time zone")
-                    .HasDefaultValue(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified));
+                    .HasDefaultValue(new DateTime(1970, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc));
 
                 b.Property<JsonDocument>("TagsRaw")
                     .IsRequired()

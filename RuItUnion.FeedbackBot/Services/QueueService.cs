@@ -27,8 +27,18 @@ public class QueueService(
     private static readonly SemaphoreSlim _assignLock = new(1, 1);
     private readonly long _chatId = options.Value.FeedbackChatId;
 
-    public IOrderedQueryable<DbQueue> GetQueue() => db.Queue.OrderByDescending(x => x.Mentors.Count > 0)
-        .ThenBy(x => x.LastAssignmentTime + x.AssignmentPenalty).ThenByDescending(x => x.UserId);
+    public IOrderedQueryable<DbQueue> GetQueue()
+    {
+        var query = db.Queue
+            .OrderBy(x =>
+                x.LastAssignmentTime.AddSeconds(-(options.Value.QueueMentorBonus.TotalSeconds
+                                                  * (2.0 - Math.Pow(2.0, 1.0 - x.Mentors.Count)))) + x.AssignmentPenalty)
+            .ThenByDescending(x => x.UserId);
+#if DEBUG
+        string sql = query.ToQueryString();
+#endif
+        return query;
+    }
 
     public async Task<EnqueueResult> Enqueue(long userId, CancellationToken cts = default)
     {

@@ -22,4 +22,5 @@ public record AppOptions
     public double QueuePercent { get; init; } = 1.00;
     public TimeSpan QueueLockDuration { get; set; } = TimeSpan.FromHours(8);
     public TimeSpan QueueCooldownDuration { get; set; } = TimeSpan.FromHours(6);
+    public TimeSpan QueueMentorBonus { get; set; } = TimeSpan.FromHours(8);
 }

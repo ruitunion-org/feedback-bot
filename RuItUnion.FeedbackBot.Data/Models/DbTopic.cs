@@ -11,7 +11,7 @@ public class DbTopic : IEntityTypeConfiguration<DbTopic>, IEquatable<DbTopic>
     public required int ThreadId { get; set; }
     public required long UserChatId { get; init; }
     public long? AssigneeId { get; set; }
-    public DateTime LockedFrom { get; set; } = DateTime.MinValue;
+    public DateTime LockedFrom { get; set; } = DateTime.UnixEpoch;
     public long? InterceptCandidateId { get; set; }
     public int? InterceptMessageId { get; set; }
     public IList<long> InterceptVotes { get; set; } = [];
@@ -45,7 +45,7 @@ public class DbTopic : IEntityTypeConfiguration<DbTopic>, IEquatable<DbTopic>
         entity.Property(x => x.ThreadId);
         entity.Property(x => x.UserChatId);
         entity.Property(x => x.IsOpen);
-        entity.Property(x => x.LockedFrom).HasDefaultValue(DateTime.MinValue);
+        entity.Property(x => x.LockedFrom).HasDefaultValue(DateTime.UnixEpoch);
         entity.Property(x => x.IsQueued).HasDefaultValue(false);
         entity.Property(x => x.Version).IsRowVersion();
 
@@ -82,7 +82,7 @@ public class DbTopic : IEntityTypeConfiguration<DbTopic>, IEquatable<DbTopic>
         InterceptMessageId = null;
         InterceptCandidateId = null;
         InterceptVotes.Clear();
-        LockedFrom = now;
+        LockedFrom = now == DateTime.MinValue ? DateTime.UnixEpoch : now;
     }
 
     public override bool Equals(object? obj) =>
