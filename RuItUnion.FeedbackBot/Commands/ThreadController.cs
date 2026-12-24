@@ -198,7 +198,7 @@ public class ThreadController(
 
         Message message = await botClient.SendMessage(_chatId,
             ResourceManager.GetString(nameof(ThreadController_RestoreTopic), Context.GetCultureInfo())!,
-            messageThreadId: Update.Message?.MessageThreadId, replyParameters: new()
+            messageThreadId: topic.ThreadId, replyParameters: new()
             {
                 AllowSendingWithoutReply = true,
                 ChatId = Context.GetChatId(),
