@@ -1,5 +1,4 @@
-﻿using System.Reflection;
-using Microsoft.Extensions.DependencyInjection.Extensions;
+﻿using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.FeatureManagement;
 using Npgsql;
 using OpenTelemetry.Metrics;
@@ -7,6 +6,7 @@ using RuItUnion.FeedbackBot.Data.Old;
 using RuItUnion.FeedbackBot.Middlewares;
 using RuItUnion.FeedbackBot.ServiceDefaults;
 using RuItUnion.FeedbackBot.SpamFilters;
+using System.Reflection;
 using TgBotFrame.Commands.Authorization.Extensions;
 using TgBotFrame.Commands.Authorization.Interfaces;
 using TgBotFrame.Commands.Authorization.Services;
@@ -16,6 +16,7 @@ using TgBotFrame.Commands.RateLimit.Middleware;
 using TgBotFrame.Commands.RateLimit.Options;
 using TgBotFrame.Commands.Start;
 using TgBotFrame.Injection;
+using TgBotFrame.Options;
 using TgBotFrame.Services;
 
 GC.RefreshMemoryLimit();
@@ -50,7 +51,17 @@ builder.Services.AddOpenTelemetry().WithMetrics(providerBuilder =>
 string tgToken = builder.Configuration.GetConnectionString(@"Telegram")
                  ?? builder.Configuration[@$"{nameof(AppOptions)}:{nameof(AppOptions.FeedbackBotToken)}"]
                  ?? throw new KeyNotFoundException();
-builder.Services.AddTelegramHttpClient();
+if (string.Equals(builder.Configuration[@"FeatureManagement:Transmitter"], @"true",
+        StringComparison.OrdinalIgnoreCase))
+{
+    builder.Services.Configure<TransmitOptions>(builder.Configuration.GetSection(@"Transmitter"));
+    builder.Services.AddTelegramHttpClientWithTransmitter();
+}
+else
+{
+    builder.Services.AddTelegramHttpClient();
+}
+
 builder.Services.AddSingleton<ITelegramBotClient, TelegramBotClient>(provider =>
 {
     IHttpClientFactory factory = provider.GetRequiredService<IHttpClientFactory>();
