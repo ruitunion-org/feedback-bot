@@ -396,4 +396,10 @@
   <data name="Command_Description_RemoveQueue" xml:space="preserve">
     <value>Изымает из очереди тему и снимает назначенного. Команду необходимо вводить самому назначенному</value>
   </data>
+  <data name="ThreadController_RestoreTopic" xml:space="preserve">
+    <value>На это сообщение можно ответить для отправки ответа пользователю</value>
+  </data>
+  <data name="Command_Description_RestoreTopic" xml:space="preserve">
+    <value>Отправляет в тему сообщение, на которое можно ответить, будто это сообщение от пользователя</value>
+  </data>
 </root>

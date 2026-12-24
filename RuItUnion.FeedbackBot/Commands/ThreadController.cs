@@ -1,7 +1,8 @@
-﻿using System.Collections.Frozen;
-using Microsoft.FeatureManagement;
+﻿using Microsoft.FeatureManagement;
 using Microsoft.FeatureManagement.Mvc;
 using RuItUnion.FeedbackBot.Data.Models;
+using System.Collections.Frozen;
+using System.Reflection.PortableExecutable;
 using Telegram.Bot.Exceptions;
 using TgBotFrame.Commands;
 using TgBotFrame.Commands.Attributes;
@@ -185,6 +186,31 @@ public class ThreadController(
                 ChatId = Context.GetChatId(),
                 MessageId = Context.GetMessageId() ?? 0,
             }).ConfigureAwait(false);
+    }
+
+    [Command(nameof(RestoreTopic))]
+    [Restricted("admin")]
+    public async Task RestoreTopic(int topicId)
+    {
+        DbTopic? topic = await db.Topics.AsNoTracking().Include(x => x.User)
+            .FirstOrDefaultAsync(x => x.ThreadId == topicId).ConfigureAwait(false);
+        if (topic is null) return;
+
+        Message message = await botClient.SendMessage(_chatId,
+            ResourceManager.GetString(nameof(ThreadController_RestoreTopic), Context.GetCultureInfo())!,
+            messageThreadId: Update.Message?.MessageThreadId, replyParameters: new()
+            {
+                AllowSendingWithoutReply = true,
+                ChatId = Context.GetChatId(),
+                MessageId = Context.GetMessageId() ?? 0,
+            }).ConfigureAwait(false);
+        await db.Replies.AddAsync(new()
+        {
+            UserMessageId = -message.Id,
+            ChatThreadId = topic.ThreadId,
+            ChatMessageId = message.Id,
+        }).ConfigureAwait(false);
+        await db.SaveChangesAsync().ConfigureAwait(false);
     }
 
     [Command(nameof(ForceSend))]

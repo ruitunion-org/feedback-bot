@@ -416,4 +416,10 @@ Arguments work similarly to the /SetMentor command</value>
   <data name="Command_Description_RemoveQueue" xml:space="preserve">
     <value>Removes a topic from the queue and removes the assigned user. The command must be entered by the assigned user</value>
   </data>
+  <data name="ThreadController_RestoreTopic" xml:space="preserve">
+    <value>You can reply to this message to send a response to the user</value>
+  </data>
+  <data name="Command_Description_RestoreTopic" xml:space="preserve">
+    <value>Posts a message to the thread that can be replied to, as if it were a message from a user</value>
+  </data>
 </root>

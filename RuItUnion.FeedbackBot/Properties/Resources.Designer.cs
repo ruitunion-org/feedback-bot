@@ -616,6 +616,15 @@ namespace RuItUnion.FeedbackBot.Properties {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на Отправляет в тему сообщение, на которое можно ответить, будто это сообщение от пользователя.
+        /// </summary>
+        public static string Command_Description_RestoreTopic {
+            get {
+                return ResourceManager.GetString("Command_Description_RestoreTopic", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на Устанавливает ментора для новичка
         ///
         ///- Команда без аргументов применяется в ответ на сообщение новичка и назначает ментором вас
@@ -869,6 +878,15 @@ namespace RuItUnion.FeedbackBot.Properties {
         public static string ThreadController_Delete_NotReply {
             get {
                 return ResourceManager.GetString("ThreadController_Delete_NotReply", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на На это сообщение можно ответить для отправки ответа пользователю.
+        /// </summary>
+        public static string ThreadController_RestoreTopic {
+            get {
+                return ResourceManager.GetString("ThreadController_RestoreTopic", resourceCulture);
             }
         }
         
