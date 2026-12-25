@@ -22,9 +22,13 @@ public class AntiSpamMiddleware(
         if (spamFilters is not null && userId != 0L && update.Message?.Chat.Id != _chatId
             && string.IsNullOrEmpty(context.GetCommandName()))
         {
+            // The info card created with a topic has UserMessageId < 0, so it is not counted as
+            // an established conversation: only an operator reply/force-send (UserMessageId > 0)
+            // makes the user trusted and bypasses spam checking.
             bool hasTopic = (await db.Topics.AnyAsync(x => x.UserChatId == update.Message!.Chat.Id, ct)
                                  .ConfigureAwait(false)
-                             && await db.Replies.Include(x => x.Topic).AnyAsync(x => x.Topic.UserChatId == userId, ct)
+                             && await db.Replies.AnyAsync(
+                                        x => x.UserMessageId > 0 && x.Topic.UserChatId == userId, ct)
                                  .ConfigureAwait(false))
                             || await db.SpamMessages.AnyAsync(x => x.Id == userId, ct).ConfigureAwait(false);
             if (!hasTopic)

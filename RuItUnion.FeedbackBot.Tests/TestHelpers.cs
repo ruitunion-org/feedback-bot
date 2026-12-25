@@ -155,6 +155,19 @@ public static class TestDb
         return topic;
     }
 
+    public static DbReply Reply(
+        FeedbackBotContext db, int chatThreadId, int chatMessageId, int userMessageId)
+    {
+        DbReply reply = new()
+        {
+            ChatThreadId = chatThreadId,
+            ChatMessageId = chatMessageId,
+            UserMessageId = userMessageId,
+        };
+        db.Replies.Add(reply);
+        return reply;
+    }
+
     public static DbQueue QueueElement(
         FeedbackBotContext db, long userId, bool inQueue = true,
         DateTime lastAssignmentTime = default, TimeSpan assignmentPenalty = default)
